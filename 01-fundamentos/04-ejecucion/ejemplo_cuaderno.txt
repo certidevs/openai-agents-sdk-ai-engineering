@@ -1,0 +1,21 @@
+from agents import Agent, RunConfig, Runner
+from dotenv import load_dotenv
+
+from ajustes import elegir_modelo
+
+load_dotenv()
+agente = Agent(
+    name="Devoluciones",
+    instructions="Saluda brevemente en español.",
+    model=elegir_modelo() or "gpt-6-luna",
+)
+pregunta = "Saluda."
+config = RunConfig(tracing_disabled=True)
+
+resultado = await Runner.run(agente, pregunta, run_config=config)
+print(resultado.final_output)
+
+flujo = Runner.run_streamed(agente, pregunta, run_config=config)
+async for evento in flujo.stream_events():
+    print(evento.type)
+print(flujo.final_output)

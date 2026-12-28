@@ -1,0 +1,124 @@
+name: comprobar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Instalar las bibliotecas
+        run: uv sync --locked --group comprobacion
+
+      - name: Descargar los datos de Brújula
+        run: uv run python datos/descargar.py
+
+      # Los ejemplos que llaman a la API necesitan una clave con saldo, así que
+      # en el flujo no se ejecutan: se comprueba que su código compila. Lo que
+      # se ejecuta aquí son los ficheros que trabajan con un modelo simulado
+      # (ScriptedModel), con los datos o sin modelo: ninguno gasta saldo.
+      - name: Ejecutar lo que no necesita clave
+        run: |
+          while IFS= read -r script; do
+            echo "::group::$script"
+            uv run python "$script"
+            echo "::endgroup::"
+          done <<'LISTA'
+          01-fundamentos/01-introduccion/comprobar_agente_sdk.py
+          01-fundamentos/01-introduccion/contar_lineas.py
+          01-fundamentos/02-instalacion/comprobar_configuracion.py
+          01-fundamentos/02-instalacion/comprobar_sin_cuota.py
+          01-fundamentos/02-instalacion/error_import.py
+          01-fundamentos/03-primer-agente/comprobar_agente.py
+          01-fundamentos/04-ejecucion/error_run_sync.py
+          01-fundamentos/04-ejecucion/formas_de_ejecutar.py
+          01-fundamentos/04-ejecucion/limite_turnos.py
+          01-fundamentos/practicas/soluciones/practica_1_resuelta.py
+          01-fundamentos/practicas/soluciones/practica_2_resuelta.py
+          02-agentes/01-instrucciones/comprobar_contexto.py
+          02-agentes/03-salida-estructurada/comprobar_salida.py
+          02-agentes/04-respuesta-en-flujo/comprobar_flujo.py
+          02-agentes/plantillas/evaluador.py
+          03-herramientas/01-herramientas-de-funcion/comprobar_pedidos.py
+          03-herramientas/02-herramientas-alojadas/comprobar_alojadas.py
+          03-herramientas/03-servidores-mcp/comprobar_mcp.py
+          03-herramientas/03-servidores-mcp/servidor_roto.py
+          03-herramientas/04-mcp-remoto/comprobar_remoto.py
+          03-herramientas/plantillas/auditoria.py
+          03-herramientas/practicas/soluciones/practica_1_resuelta.py
+          03-herramientas/practicas/soluciones/practica_2_resuelta.py
+          04-orquestacion/01-traspasos/ciclo_traspasos.py
+          04-orquestacion/01-traspasos/comprobar_traspaso.py
+          04-orquestacion/02-agentes-como-herramientas/comprobar_entrada.py
+          04-orquestacion/03-patrones/comprobar_ruta.py
+          04-orquestacion/04-sistema-de-atencion/comprobar_sistema.py
+          04-orquestacion/plantillas/repartidor.py
+          04-orquestacion/practicas/soluciones/practica_1_resuelta.py
+          04-orquestacion/practicas/soluciones/practica_2_resuelta.py
+          05-barreras/01-barreras-de-entrada-y-salida/comprobar_barreras.py
+          05-barreras/02-barreras-de-herramientas/comprobar_herramientas.py
+          05-barreras/02-barreras-de-herramientas/cortar_herramienta.py
+          05-barreras/03-textos-no-fiables/prueba_defensas.py
+          05-barreras/04-aprobacion-humana/comprobar_aprobacion.py
+          05-barreras/05-errores/atencion_con_reserva.py
+          05-barreras/05-errores/timeout_herramienta.py
+          05-barreras/plantillas/cliente_reintentos.py
+          05-barreras/practicas/soluciones/practica_1_resuelta.py
+          05-barreras/practicas/soluciones/practica_2_resuelta.py
+          06-sesiones-y-trazas/01-sesiones/comprobar_sesiones.py
+          06-sesiones-y-trazas/02-conversaciones-largas/comprobar_conversaciones.py
+          06-sesiones-y-trazas/03-trazas/comprobar_trazas.py
+          06-sesiones-y-trazas/04-depurar/probar_caso.py
+          06-sesiones-y-trazas/05-evaluar/probar_evaluador.py
+          06-sesiones-y-trazas/plantillas/informe_casos.py
+          06-sesiones-y-trazas/plantillas/memoria.py
+          08-servicio/01-servicio-web/comprobar_servicio.py
+          08-servicio/02-aprobaciones-pendientes/comprobar_aprobaciones.py
+          08-servicio/02-aprobaciones-pendientes/que_guarda.py
+          07-voz-y-produccion/05-lista-de-comprobacion/revisar.py
+          07-voz-y-produccion/plantillas/interruptor.py
+          LISTA
+
+      - name: Ejecutar las pruebas
+        run: uv run --group comprobacion pytest -q
+
+      - name: Ejecutar las soluciones de las prácticas
+        run: |
+          while IFS= read -r solucion; do
+            echo "::group::$solucion"
+            uv run python "$solucion"
+            echo "::endgroup::"
+          done < <(find . -path '*/practicas/soluciones/*.py' -not -path './.venv/*' | sort)
+
+      - name: Comprobar que todo el código compila
+        run: |
+          find . -name '*.py' -not -path './.venv/*' -print0 | xargs -0 uv run python -m py_compile
+          # Los cuadernos se comprueban sin ejecutarlos: sus celdas llaman a la API.
+          uv run python - <<'PY'
+          import ast
+          import json
+          from pathlib import Path
+
+          for cuaderno in sorted(Path(".").glob("*/*/*.ipynb")):
+              codigo = json.loads(cuaderno.read_text(encoding="utf-8"))
+              for celda in codigo["cells"]:
+                  if celda["cell_type"] != "code":
+                      continue
+                  fuente = "".join(celda["source"])
+                  # En un cuaderno el await se puede escribir suelto, fuera de
+                  # una función: se compila con ese permiso.
+                  compile(
+                      fuente,
+                      str(cuaderno),
+                      "exec",
+                      ast.PyCF_ALLOW_TOP_LEVEL_AWAIT,
+                  )
+              print(f"Compila: {cuaderno}")
+          PY

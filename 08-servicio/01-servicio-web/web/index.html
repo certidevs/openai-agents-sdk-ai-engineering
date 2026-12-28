@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<title>Brújula: atención al cliente</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 24px; background: #f6f5f1; }
+  main { display: flex; gap: 20px; }
+  section { flex: 1; background: white; border-radius: 10px; padding: 16px; }
+  input { box-sizing: border-box; width: 100%; font: inherit; padding: 8px; }
+  button { margin-top: 8px; font: inherit; padding: 6px 14px; }
+  p { white-space: pre-wrap; min-height: 5em; }
+</style>
+<h1>Brújula: atención al cliente</h1>
+<main>
+  <section data-token="token-de-ana">
+    <h2>Ana</h2>
+    <input value="¿Puedo anular mi pedido?">
+    <button>Preguntar</button>
+    <p></p>
+  </section>
+  <section data-token="token-de-luis">
+    <h2>Luis</h2>
+    <input value="¿Puedo anular mi pedido?">
+    <button>Preguntar</button>
+    <p></p>
+  </section>
+</main>
+<script>
+  for (const caja of document.querySelectorAll("section")) {
+    const salida = caja.querySelector("p");
+    const boton = caja.querySelector("button");
+    boton.onclick = async () => {
+      boton.disabled = true;
+      salida.textContent = "";
+      const respuesta = await fetch("/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${caja.dataset.token}`,
+        },
+        body: JSON.stringify({ mensaje: caja.querySelector("input").value }),
+      });
+      const lector = respuesta.body.pipeThrough(new TextDecoderStream()).getReader();
+      for (;;) {
+        const { value, done } = await lector.read();
+        if (done) break;
+        salida.textContent += value;
+      }
+      boton.disabled = false;
+    };
+  }
+</script>
