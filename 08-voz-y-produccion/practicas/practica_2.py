@@ -22,7 +22,7 @@ Te faltan tres piezas:
 Rellena donde pone `raise NotImplementedError` y ejecuta, desde la carpeta del
 repositorio:
 
-    uv run python 07-voz-y-produccion/practicas/practica_2.py
+    uv run python 08-voz-y-produccion/practicas/practica_2.py
 
 No llama a la API ni necesita la voz de Piper: trabaja solo con texto. La solución
 está en `soluciones/practica_2_resuelta.py`.

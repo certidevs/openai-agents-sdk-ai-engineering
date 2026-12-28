@@ -7,7 +7,7 @@ la aprobadora indicada puede usar la solicitud, una sola vez.
 from cargar_leccion import cargar
 
 almacen = cargar(
-    "aprobaciones_almacen", "08-servicio/02-aprobaciones-pendientes/almacen.py"
+    "aprobaciones_almacen", "07-servicio/02-aprobaciones-pendientes/almacen.py"
 )
 
 

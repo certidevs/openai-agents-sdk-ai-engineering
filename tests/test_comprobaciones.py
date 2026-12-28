@@ -1,4 +1,4 @@
-"""Pruebas del programa que ejecuta la lista de comprobación del módulo 7.
+"""Pruebas del programa que ejecuta la lista de comprobación del módulo 8.
 
 No llaman a la API ni a la red: los puntos son funciones escritas en cada prueba.
 """

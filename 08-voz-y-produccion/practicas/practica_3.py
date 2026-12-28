@@ -21,7 +21,7 @@ Te faltan tres piezas:
 Rellena donde pone `raise NotImplementedError` y ejecuta, desde la carpeta del
 repositorio:
 
-    uv run python 07-voz-y-produccion/practicas/practica_3.py
+    uv run python 08-voz-y-produccion/practicas/practica_3.py
 
 No llama a la API: el modelo es un `ScriptedModel` con respuestas escritas a mano.
 La solución está en `soluciones/practica_3_resuelta.py`.

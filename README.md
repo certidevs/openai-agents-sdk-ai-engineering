@@ -45,10 +45,10 @@ salen iguales. La clave tampoco: `.env` está en `.gitignore`.
 | 4. Orquestación | 4 | [`04-orquestacion`](04-orquestacion/) |
 | 5. Barreras | 5 | [`05-barreras`](05-barreras/) |
 | 6. Sesiones y trazas | 5 | [`06-sesiones-y-trazas`](06-sesiones-y-trazas/) |
-| 7. Voz y producción | 5 | [`07-voz-y-produccion`](07-voz-y-produccion/) |
-| 8. Servicio | 2 | [`08-servicio`](08-servicio/) |
+| 7. Servicio | 2 | [`07-servicio`](07-servicio/) |
+| 8. Voz y producción | 5 | [`08-voz-y-produccion`](08-voz-y-produccion/) |
 
-El módulo 7 necesita dos extras que `uv sync` no instala: la voz y Docker.
+El módulo 8 necesita dos extras que `uv sync` no instala: la voz y Docker.
 ```bash
 uv sync --group voz      # los ejemplos de voz
 uv sync --group docker   # los entornos aislados
@@ -111,22 +111,22 @@ uv sync --group docker   # los entornos aislados
 | Depurar un agente con sus trazas | [`04-depurar`](06-sesiones-y-trazas/04-depurar/) | `reproducir_fallo.py`, `leer_traza.py` y `probar_caso.py` |
 | Evaluar el comportamiento de un agente | [`05-evaluar`](06-sesiones-y-trazas/05-evaluar/) | `comparar_versiones.py`, `revisar_con_modelo.py` y `coste.py` |
 
-### Módulo 7. Voz y producción
+### Módulo 7. Servicio
 
 | Lección | Carpeta | Qué lleva |
 |---|---|---|
-| Agentes de voz y en tiempo real | [`01-agentes-de-voz`](07-voz-y-produccion/01-agentes-de-voz/) | `tuberia.py`, `tiempo_real.py` y `prueba_voz.py` |
-| Un agente de voz básico | [`02-agente-de-voz-basico`](07-voz-y-produccion/02-agente-de-voz-basico/) | `llamada.py`, `basico.py`, `comparar.py` y `prueba_llamada.py` |
-| Agentes en entornos aislados | [`03-entornos-aislados`](07-voz-y-produccion/03-entornos-aislados/) | `arreglar.py`, `fuera.py`, `capacidades.py` y `seguir.py` |
-| Coste, latencia y límites | [`04-coste-y-latencia`](07-voz-y-produccion/04-coste-y-latencia/) | `costes.py`, `cache.py`, `presupuesto.py` y `prueba_presupuesto.py` |
-| Lista de comprobación antes de producción | [`05-lista-de-comprobacion`](07-voz-y-produccion/05-lista-de-comprobacion/) | `sistema.py`, `atender.py`, `revisar.py` y `prueba_sistema.py` |
+| Servicio web: el agente contesta a varios clientes | [`01-servicio-web`](07-servicio/01-servicio-web/) | `servidor.py`, `tienda.py` y `comprobar_servicio.py` |
+| Aprobaciones pendientes: guardar la solicitud y cerrar | [`02-aprobaciones-pendientes`](07-servicio/02-aprobaciones-pendientes/) | `pedir.py`, `aprobar.py` y `comprobar_aprobaciones.py` |
 
-### Módulo 8. Servicio
+### Módulo 8. Voz y producción
 
 | Lección | Carpeta | Qué lleva |
 |---|---|---|
-| Servicio web: el agente contesta a varios clientes | [`01-servicio-web`](08-servicio/01-servicio-web/) | `servidor.py`, `tienda.py` y `comprobar_servicio.py` |
-| Aprobaciones pendientes: guardar la solicitud y cerrar | [`02-aprobaciones-pendientes`](08-servicio/02-aprobaciones-pendientes/) | `pedir.py`, `aprobar.py` y `comprobar_aprobaciones.py` |
+| Agentes de voz y en tiempo real | [`01-agentes-de-voz`](08-voz-y-produccion/01-agentes-de-voz/) | `tuberia.py`, `tiempo_real.py` y `prueba_voz.py` |
+| Un agente de voz básico | [`02-agente-de-voz-basico`](08-voz-y-produccion/02-agente-de-voz-basico/) | `llamada.py`, `basico.py`, `comparar.py` y `prueba_llamada.py` |
+| Agentes en entornos aislados | [`03-entornos-aislados`](08-voz-y-produccion/03-entornos-aislados/) | `arreglar.py`, `fuera.py`, `capacidades.py` y `seguir.py` |
+| Coste, latencia y límites | [`04-coste-y-latencia`](08-voz-y-produccion/04-coste-y-latencia/) | `costes.py`, `cache.py`, `presupuesto.py` y `prueba_presupuesto.py` |
+| Lista de comprobación antes de producción | [`05-lista-de-comprobacion`](08-voz-y-produccion/05-lista-de-comprobacion/) | `sistema.py`, `atender.py`, `revisar.py` y `prueba_sistema.py` |
 
 ## Prácticas, chuletas y piezas listas
 
@@ -142,8 +142,8 @@ final, que fallan hasta que las resuelves. Su solución está en `soluciones/`.
 | 4. Orquestación | [`practicas/`](04-orquestacion/practicas/) | [`chuleta.md`](04-orquestacion/chuleta.md) de traspasos, [`plantillas/repartidor.py`](04-orquestacion/plantillas/repartidor.py) |
 | 5. Barreras | [`practicas/`](05-barreras/practicas/) | [`chuleta.md`](05-barreras/chuleta.md) de barreras y errores, [`plantillas/cliente_reintentos.py`](05-barreras/plantillas/cliente_reintentos.py) |
 | 6. Sesiones y trazas | [`practicas/`](06-sesiones-y-trazas/practicas/) | [`chuleta.md`](06-sesiones-y-trazas/chuleta.md) de sesiones y trazas, [`plantillas/memoria.py`](06-sesiones-y-trazas/plantillas/memoria.py) y [`plantillas/informe_casos.py`](06-sesiones-y-trazas/plantillas/informe_casos.py) |
-| 7. Voz y producción | [`practicas/`](07-voz-y-produccion/practicas/) | [`chuleta.md`](07-voz-y-produccion/chuleta.md) de voz, entornos y coste, [`plantillas/comprobaciones.py`](07-voz-y-produccion/plantillas/comprobaciones.py) y [`plantillas/interruptor.py`](07-voz-y-produccion/plantillas/interruptor.py) |
-| 8. Servicio | Sin prácticas propias | Cada lección lleva su comprobación con modelo simulado, en `comprobar_servicio.py` y `comprobar_aprobaciones.py` |
+| 7. Servicio | Sin prácticas propias | Cada lección lleva su comprobación con modelo simulado, en `comprobar_servicio.py` y `comprobar_aprobaciones.py` |
+| 8. Voz y producción | [`practicas/`](08-voz-y-produccion/practicas/) | [`chuleta.md`](08-voz-y-produccion/chuleta.md) de voz, entornos y coste, [`plantillas/comprobaciones.py`](08-voz-y-produccion/plantillas/comprobaciones.py) y [`plantillas/interruptor.py`](08-voz-y-produccion/plantillas/interruptor.py) |
 
 Las piezas de `plantillas/` están pensadas para llevarse a un proyecto propio y
 traen sus pruebas en [`tests/`](tests). Las pruebas se ejecutan todas con:
@@ -195,19 +195,19 @@ modelo simulado. Lo que sí llama a la API es esto, y cuesta poco en cada caso:
 | `06-sesiones-y-trazas/04-depurar/medir_aciertos.py` | 15 | Un céntimo o menos |
 | `06-sesiones-y-trazas/05-evaluar/comparar_versiones.py` | 72 | 0,007 $, medido |
 | `06-sesiones-y-trazas/05-evaluar/revisar_con_modelo.py` | 12, con el modelo del revisor | 0,08 $, medido |
-| `07-voz-y-produccion/01-agentes-de-voz/tuberia.py` | 1 o 2, más la transcripción del audio | 0,0010 $, medido en la lección |
-| `07-voz-y-produccion/01-agentes-de-voz/tiempo_real.py` | Una sesión de audio | 0,0097 $, medido en la lección |
-| `07-voz-y-produccion/02-agente-de-voz-basico/basico.py`, `numeros.py` | De 1 a 3, una por turno | Un céntimo o menos |
-| `07-voz-y-produccion/02-agente-de-voz-basico/comparar.py` | 2 respuestas y 2 transcripciones | Un céntimo o menos |
-| `07-voz-y-produccion/03-entornos-aislados/arreglar.py` | Varias órdenes: cada una es un turno | Un céntimo o menos |
-| `07-voz-y-produccion/04-coste-y-latencia/costes.py` | 10 llamadas en los 5 casos | Un céntimo o menos |
-| `07-voz-y-produccion/04-coste-y-latencia/cache.py` | 8 ejecuciones con las políticas y el catálogo | Un céntimo o menos |
-| `07-voz-y-produccion/04-coste-y-latencia/espia.py`, `presupuesto.py` | De 2 a 4 | Fracción de céntimo |
-| `07-voz-y-produccion/05-lista-de-comprobacion/atender.py` | De 2 a 4 | Fracción de céntimo |
+| `08-voz-y-produccion/01-agentes-de-voz/tuberia.py` | 1 o 2, más la transcripción del audio | 0,0010 $, medido en la lección |
+| `08-voz-y-produccion/01-agentes-de-voz/tiempo_real.py` | Una sesión de audio | 0,0097 $, medido en la lección |
+| `08-voz-y-produccion/02-agente-de-voz-basico/basico.py`, `numeros.py` | De 1 a 3, una por turno | Un céntimo o menos |
+| `08-voz-y-produccion/02-agente-de-voz-basico/comparar.py` | 2 respuestas y 2 transcripciones | Un céntimo o menos |
+| `08-voz-y-produccion/03-entornos-aislados/arreglar.py` | Varias órdenes: cada una es un turno | Un céntimo o menos |
+| `08-voz-y-produccion/04-coste-y-latencia/costes.py` | 10 llamadas en los 5 casos | Un céntimo o menos |
+| `08-voz-y-produccion/04-coste-y-latencia/cache.py` | 8 ejecuciones con las políticas y el catálogo | Un céntimo o menos |
+| `08-voz-y-produccion/04-coste-y-latencia/espia.py`, `presupuesto.py` | De 2 a 4 | Fracción de céntimo |
+| `08-voz-y-produccion/05-lista-de-comprobacion/atender.py` | De 2 a 4 | Fracción de céntimo |
 | `03-herramientas/04-mcp-remoto/cliente_deepwiki.py`, `alojado_deepwiki.py` | 1 | Fracción de céntimo |
 | `05-barreras/03-textos-no-fiables/sin_defensas.py` | 20 | Un céntimo o menos |
 | `05-barreras/03-textos-no-fiables/con_defensas.py` | De 1 a 2 | Fracción de céntimo |
-| `08-servicio/01-servicio-web/*`, `02-aprobaciones-pendientes/pedir.py`, `aprobar.py` | De 1 a 3 por ejecución | Fracción de céntimo |
+| `07-servicio/01-servicio-web/*`, `02-aprobaciones-pendientes/pedir.py`, `aprobar.py` | De 1 a 3 por ejecución | Fracción de céntimo |
 
 Son estimaciones con el número de llamadas y los precios que usa el curso, salvo
 las filas marcadas como medidas, que salen de una ejecución de este
@@ -222,7 +222,7 @@ primero lo que no gasta nada.
 Los scripts se lanzan desde la raíz del repositorio y leen `datos/`, que está
 al lado. Las carpetas de lección que llaman a un modelo llevan su copia de
 `ajustes.py`, igual que el proyecto de cada lección en el curso, así que se puede
-ejecutar sin más pasos. El módulo 7 se trabaja sobre el proyecto `atencion` del
+ejecutar sin más pasos. El módulo 8 se trabaja sobre el proyecto `atencion` del
 curso; sus carpetas traen la copia de lo que comparte (`comun.py`, `voz_piper.py`,
 `sistema.py`), así que tampoco necesitan pasos aparte.
 

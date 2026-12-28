@@ -1,4 +1,4 @@
-# Módulo 8. Servicio
+# Módulo 7. Servicio
 
 Publicar el agente para varios clientes y guardar las aprobaciones
 pendientes sin que una segunda aprobación pague dos veces.

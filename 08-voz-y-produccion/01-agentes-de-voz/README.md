@@ -9,8 +9,8 @@ lleva las instrucciones, la herramienta y el reloj; `voz_piper.py`, el `TTSModel
 ```bash
 uv sync --group voz
 uv run python -m piper_tts.download_voices es_ES-davefx-medium --download-dir voces
-uv run python 07-voz-y-produccion/01-agentes-de-voz/prueba_voz.py
-uv run python 07-voz-y-produccion/01-agentes-de-voz/tuberia.py
+uv run python 08-voz-y-produccion/01-agentes-de-voz/prueba_voz.py
+uv run python 08-voz-y-produccion/01-agentes-de-voz/tuberia.py
 ```
 
 Los dos últimos leen `datos/buzon/buzon-1.mp3` y escriben su respuesta en un `.wav`.

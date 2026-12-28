@@ -10,8 +10,8 @@ falsa da 401 y que cada cliente ve solo su historial, y `dos_clientes.py`,
 muestra el error de llamar a `run_sync` dentro de `async def`.
 
 ```bash
-uv run python 08-servicio/01-servicio-web/comprobar_servicio.py
-uv run uvicorn servidor:app --app-dir 08-servicio/01-servicio-web
+uv run python 07-servicio/01-servicio-web/comprobar_servicio.py
+uv run uvicorn servidor:app --app-dir 07-servicio/01-servicio-web
 ```
 
 `comprobar_servicio.py` no llama a la API. El resto llama a la API y

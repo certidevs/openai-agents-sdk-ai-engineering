@@ -1,6 +1,6 @@
-"""Solución de la práctica 2 del módulo 7: el texto, listo para sonar.
+"""Solución de la práctica 2 del módulo 8: el texto, listo para sonar.
 
-    uv run python 07-voz-y-produccion/practicas/soluciones/practica_2_resuelta.py
+    uv run python 08-voz-y-produccion/practicas/soluciones/practica_2_resuelta.py
 """
 
 import re

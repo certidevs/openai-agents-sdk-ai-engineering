@@ -34,7 +34,7 @@ informes/
 uso.jsonl
 paradas.jsonl
 
-# Lo que genera el módulo 7: la voz de Piper, los audios y las copias del entorno
+# Lo que genera el módulo 8: la voz de Piper, los audios y las copias del entorno
 voces/
 *.onnx
 *.onnx.json

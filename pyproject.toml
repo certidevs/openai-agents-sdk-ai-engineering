@@ -23,7 +23,7 @@ comprobacion = [
     "pytest>=8.3",
 ]
 # Los ejemplos de voz y los de entornos aislados necesitan estas bibliotecas y no se
-# instalan con `uv sync` a secas: son las que usa el módulo 7.
+# instalan con `uv sync` a secas: son las que usa el módulo 8.
 voz = [
     "openai-agents[voice]>=0.29",
     "piper-tts>=1.3",

@@ -8,8 +8,8 @@ de salir y `cache.py` mide los tokens leídos y escritos en la caché en cuatro 
 comprueba con un modelo simulado.
 
 ```bash
-uv run python 07-voz-y-produccion/04-coste-y-latencia/prueba_presupuesto.py
-uv run python 07-voz-y-produccion/04-coste-y-latencia/costes.py
+uv run python 08-voz-y-produccion/04-coste-y-latencia/prueba_presupuesto.py
+uv run python 08-voz-y-produccion/04-coste-y-latencia/costes.py
 ```
 
 Todos menos la prueba llaman a la API y son los que más gastan del módulo: `costes.py` hace diez

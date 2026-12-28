@@ -1,4 +1,4 @@
-# Módulo 7. Voz y producción
+# Módulo 8. Voz y producción
 
 Poner voz al asistente, dejar que el agente trabaje en un entorno aislado y saber cuánto
 cuesta y cuándo cortar antes de abrirlo a clientes.

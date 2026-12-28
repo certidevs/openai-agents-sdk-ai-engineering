@@ -11,9 +11,9 @@ enseña que el estado guardado también guarda el contexto, y
 `sin_proteccion.py` muestra el daño de reanudar el mismo estado dos veces.
 
 ```bash
-uv run python 08-servicio/02-aprobaciones-pendientes/comprobar_aprobaciones.py
-uv run python 08-servicio/02-aprobaciones-pendientes/que_guarda.py
-uv run python 08-servicio/02-aprobaciones-pendientes/pedir.py
+uv run python 07-servicio/02-aprobaciones-pendientes/comprobar_aprobaciones.py
+uv run python 07-servicio/02-aprobaciones-pendientes/que_guarda.py
+uv run python 07-servicio/02-aprobaciones-pendientes/pedir.py
 ```
 
 `comprobar_aprobaciones.py` y `que_guarda.py` no llaman a la API.

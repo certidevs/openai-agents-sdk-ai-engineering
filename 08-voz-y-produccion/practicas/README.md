@@ -1,4 +1,4 @@
-# Prácticas del módulo 7
+# Prácticas del módulo 8
 
 Tres prácticas nuevas sobre lo que se paga y sobre lo que hay que controlar antes de
 abrir un agente. Ninguna llama a la API: las fichas y las respuestas están escritas a
@@ -15,9 +15,9 @@ las funciones donde pone `raise NotImplementedError` y ejecuta, desde la carpeta
 repositorio:
 
 ```bash
-uv run python 07-voz-y-produccion/practicas/practica_1.py
-uv run python 07-voz-y-produccion/practicas/practica_2.py
-uv run python 07-voz-y-produccion/practicas/practica_3.py
+uv run python 08-voz-y-produccion/practicas/practica_1.py
+uv run python 08-voz-y-produccion/practicas/practica_2.py
+uv run python 08-voz-y-produccion/practicas/practica_3.py
 ```
 
 La comprobación que más importa es la que dice que algo NO pasó: el día que no pasa del
@@ -25,5 +25,5 @@ tope, el trozo que no se pasa de largo y el nombre que no llega al modelo. La so
 de cada una está en `soluciones/`, y también se puede ejecutar:
 
 ```bash
-uv run python 07-voz-y-produccion/practicas/soluciones/practica_1_resuelta.py
+uv run python 08-voz-y-produccion/practicas/soluciones/practica_1_resuelta.py
 ```

@@ -79,11 +79,11 @@ jobs:
           06-sesiones-y-trazas/05-evaluar/probar_evaluador.py
           06-sesiones-y-trazas/plantillas/informe_casos.py
           06-sesiones-y-trazas/plantillas/memoria.py
-          08-servicio/01-servicio-web/comprobar_servicio.py
-          08-servicio/02-aprobaciones-pendientes/comprobar_aprobaciones.py
-          08-servicio/02-aprobaciones-pendientes/que_guarda.py
-          07-voz-y-produccion/05-lista-de-comprobacion/revisar.py
-          07-voz-y-produccion/plantillas/interruptor.py
+          07-servicio/01-servicio-web/comprobar_servicio.py
+          07-servicio/02-aprobaciones-pendientes/comprobar_aprobaciones.py
+          07-servicio/02-aprobaciones-pendientes/que_guarda.py
+          08-voz-y-produccion/05-lista-de-comprobacion/revisar.py
+          08-voz-y-produccion/plantillas/interruptor.py
           LISTA
 
       - name: Ejecutar las pruebas

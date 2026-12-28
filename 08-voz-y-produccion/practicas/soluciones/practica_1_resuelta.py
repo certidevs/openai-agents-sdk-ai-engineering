@@ -1,6 +1,6 @@
-"""Solución de la práctica 1 del módulo 7: el gasto por día y su tope.
+"""Solución de la práctica 1 del módulo 8: el gasto por día y su tope.
 
-    uv run python 07-voz-y-produccion/practicas/soluciones/practica_1_resuelta.py
+    uv run python 08-voz-y-produccion/practicas/soluciones/practica_1_resuelta.py
 """
 
 import json

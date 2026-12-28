@@ -11,8 +11,8 @@ from fastapi.security import HTTPAuthorizationCredentials
 
 from cargar_leccion import cargar
 
-tienda = cargar("servicio_tienda", "08-servicio/01-servicio-web/tienda.py", con_vecinos=True)
-servidor = cargar("servicio_web", "08-servicio/01-servicio-web/servidor.py", con_vecinos=True)
+tienda = cargar("servicio_tienda", "07-servicio/01-servicio-web/tienda.py", con_vecinos=True)
+servidor = cargar("servicio_web", "07-servicio/01-servicio-web/servidor.py", con_vecinos=True)
 
 
 def credencial(token: str) -> HTTPAuthorizationCredentials:

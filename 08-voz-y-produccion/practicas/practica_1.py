@@ -21,7 +21,7 @@ Te faltan cuatro piezas:
 Rellena donde pone `raise NotImplementedError` y ejecuta, desde la carpeta del
 repositorio:
 
-    uv run python 07-voz-y-produccion/practicas/practica_1.py
+    uv run python 08-voz-y-produccion/practicas/practica_1.py
 
 No llama a la API: las fichas están escritas a mano en la propia comprobación. La
 solución está en `soluciones/practica_1_resuelta.py`.

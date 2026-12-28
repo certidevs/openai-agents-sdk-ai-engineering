@@ -1,6 +1,6 @@
-"""Solución de la práctica 3 del módulo 7: el modelo no ve los datos de otra persona.
+"""Solución de la práctica 3 del módulo 8: el modelo no ve los datos de otra persona.
 
-    uv run python 07-voz-y-produccion/practicas/soluciones/practica_3_resuelta.py
+    uv run python 08-voz-y-produccion/practicas/soluciones/practica_3_resuelta.py
 """
 
 import json

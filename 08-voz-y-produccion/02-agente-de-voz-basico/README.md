@@ -9,8 +9,8 @@ oír. `numeros.py` encadena tres turnos con un número mal transcrito y un pedid
 ```bash
 uv sync --group voz
 uv run python -m piper_tts.download_voices es_ES-davefx-medium --download-dir voces
-uv run python 07-voz-y-produccion/02-agente-de-voz-basico/prueba_llamada.py
-uv run python 07-voz-y-produccion/02-agente-de-voz-basico/basico.py
+uv run python 08-voz-y-produccion/02-agente-de-voz-basico/prueba_llamada.py
+uv run python 08-voz-y-produccion/02-agente-de-voz-basico/basico.py
 ```
 
 `basico.py`, `comparar.py` y `numeros.py` llaman a la API y leen los `.mp3` de `datos/buzon/`.

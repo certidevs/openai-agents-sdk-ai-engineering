@@ -1,4 +1,4 @@
-# Plantillas del módulo 7
+# Plantillas del módulo 8
 
 Dos piezas para llevar a un proyecto propio. Ninguna llama a la API.
 
@@ -12,7 +12,7 @@ cada falta. Como el informe sale con código de salida, se puede poner tal cual 
 la integración continua.
 
 ```bash
-uv run python 07-voz-y-produccion/plantillas/comprobaciones.py
+uv run python 08-voz-y-produccion/plantillas/comprobaciones.py
 ```
 
 ```python
@@ -31,7 +31,7 @@ El apagado a mano. `Interruptor` es un fichero: si existe, el sistema está apag
 fallo no sale, se apunta el motivo en el registro y también contesta la reserva.
 
 ```bash
-uv run python 07-voz-y-produccion/plantillas/interruptor.py
+uv run python 08-voz-y-produccion/plantillas/interruptor.py
 ```
 
 ```python

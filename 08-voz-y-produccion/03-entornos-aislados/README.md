@@ -9,8 +9,8 @@ herramientas de cada capacidad y hace esperar una orden a una persona, con model
 ```bash
 uv sync --group docker
 docker pull python:3.14-slim
-uv run python 07-voz-y-produccion/03-entornos-aislados/capacidades.py
-uv run python 07-voz-y-produccion/03-entornos-aislados/arreglar.py
+uv run python 08-voz-y-produccion/03-entornos-aislados/capacidades.py
+uv run python 08-voz-y-produccion/03-entornos-aislados/arreglar.py
 ```
 
 `arreglar.py` llama a la API y necesita Docker en marcha; `capacidades.py` levanta un contenedor
